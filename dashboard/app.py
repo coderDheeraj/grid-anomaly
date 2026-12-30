@@ -45,9 +45,9 @@ backtest = load_backtest()
 
 st.title("GB electricity demand: what's abnormal?")
 st.caption(
-    "Elexon half-hourly national demand (ATL), scored against a baseline of "
-    "season + weekday x half-hour + bank holidays + recent level. Red dots are flags (|z| > "
-    f"{config.THRESHOLD})."
+    "I built this to spot demand readings that look unusual for that time of year and day. "
+    "The grey line is what the model expected; red dots are readings it flagged. "
+    "They're worth a look, but aren't confirmed grid events."
 )
 
 flags = scored.loc[scored["is_anomaly"]]
@@ -58,10 +58,10 @@ episodes = (
 )
 
 c1, c2, c3, c4 = st.columns(4)
-c1.metric("Eval period ends", scored["settlement_date"].max().strftime("%d %b %Y"))
-c2.metric("Flagged half-hours", f"{len(flags):,}", f"{flags.shape[0] / max(len(scored), 1):.2%} of eval")
-c3.metric("Episodes", f"{len(episodes):,}")
-c4.metric("Sundays flagged", f"{flags['ts'].dt.day_of_week.eq(6).mean():.0%}", "share of all flags", delta_color="off")
+c1.metric("Data through", scored["settlement_date"].max().strftime("%d %b %Y"))
+c2.metric("Readings flagged", f"{len(flags):,}", f"{flags.shape[0] / max(len(scored), 1):.2%} of data")
+c3.metric("Flagged spells", f"{len(episodes):,}")
+c4.metric("Flags on Sundays", f"{flags['ts'].dt.day_of_week.eq(6).mean():.0%}", "share of all flags", delta_color="off")
 
 mode = st.radio("Window", ["Recent", "An episode"], horizontal=True, label_visibility="collapsed")
 
@@ -73,7 +73,7 @@ else:
         f"{r.date:%d %b %Y} - {int(r.half_hours)} slots - {r.peak_reason[:70]}": int(idx)
         for idx, r in episodes.iterrows()
     }
-    choice = st.selectbox("Episode (worst first)", list(options))
+    choice = st.selectbox("Flagged spell (largest first)", list(options))
     ep_id = options[choice]
     ep_date = episodes.loc[ep_id, "date"]
     start = ep_date - pd.Timedelta(days=1)
@@ -111,7 +111,7 @@ win_flags = win.loc[win["is_anomaly"]].copy()
 if len(win_flags):
     win_flags["when"] = win_flags["ts"].dt.strftime("%a %d %b %H:%M")
     win_flags["vs expected"] = win_flags["pct_vs_expected"].map("{:+.0%}".format)
-    st.subheader("Flags in this window")
+    st.subheader("Readings flagged in this window")
     st.dataframe(
         win_flags[["when", "demand_mw", "expected_mw", "z", "vs expected", "reason"]]
         .rename(columns={"demand_mw": "MW", "expected_mw": "expected", "z": "z"})
@@ -136,8 +136,7 @@ else:
     st.info("Run `python -m pipeline.run all` to write reports/backtest_summary.csv")
 
 st.caption(
-    "How the baseline is built: log demand, then medians for day-of-year, weekday, half-hour, "
-    "weekday x half-hour and bank holidays, plus a trailing 14-day level. z is the residual over "
-    "a robust sigma per half-hour and season. Readings more than 10 sigma out are treated as "
-    "feed glitches, not events."
+    "A bit more detail: the baseline accounts for season, weekday, time of day, bank holidays, "
+    "and recent demand. Very extreme readings are treated as likely feed glitches rather than "
+    "demand events."
 )

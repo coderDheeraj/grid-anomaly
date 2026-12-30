@@ -1,8 +1,8 @@
 # grid-anomaly-watch
 
-Half-hourly GB electricity demand in, "that's not normal, and here's why" out.
+I built this to see if a simple model could spot odd changes in GB electricity demand without treating every Sunday as a problem. It checks demand every half hour, flags readings that look unusual for the time of year and day, and gives a short reason for each flag.
 
-Elexon publishes actual national demand (dataset ATL) on a free BMRS endpoint with no key, so this runs end to end on a laptop: ingest → DuckDB → baseline model → flags with a reason → backtest → small Streamlit page.
+The data comes from Elexon's public BMRS endpoint (dataset ATL). The pipeline saves it locally in DuckDB, then a small Streamlit page shows the results. Nothing here confirms that an event happened on the grid; it's just a way to find readings worth looking at.
 
 It's the third repo next to `github-pulse` and `forecast-revisions`. Those two are about event feeds and forecast versions; this one is about the modelling question: what does "normal" mean, and how do you stop the detector from crying wolf every weekend.
 
@@ -25,7 +25,9 @@ python -m venv .venv
 .venv\Scripts\streamlit run dashboard/app.py
 ```
 
-`pipeline.run` also takes a single step (`ingest`, `transform`, `score`, `evaluate`, `checks`). The first ingest makes 165 requests and takes a couple of minutes; after that it's local. `data/` is gitignored, `reports/` is not - the CSVs in there are from the last run.
+`pipeline.run` also takes a single step (`ingest`, `transform`, `score`, `evaluate`, `checks`). The first ingest makes 165 requests and takes a couple of minutes; after that it's local. Raw downloads are gitignored; `reports/` is not - the CSVs in there are from the last run.
+
+For Streamlit Community Cloud, deploy `dashboard/app.py` from `main`. The app needs `data/demand.duckdb`, so that snapshot is checked in; the raw JSON downloads stay out of Git. If you rerun the pipeline and want the hosted app to show the new data, push the refreshed database too.
 
 ## What's in the data
 
@@ -34,7 +36,7 @@ python -m venv .venv
 - 273 readings below 13 GW or above 60 GW got nulled in transform. GB demand has never been under ~13.5 GW; those values come in little clusters inside missing blocks, so they look like partial metering, not the grid.
 - A further 15 readings were 10+ sigma from the baseline (same shape of hole, just closer to 13 GW). The model marks them `is_glitch` and doesn't call them events.
 
-## The baseline
+## How I set the baseline
 
 Working in logs, all with medians:
 
@@ -80,7 +82,7 @@ What I take from it:
 
 Same numbers in `reports/backtest_summary.csv`.
 
-## What it flagged
+## A few things it flagged
 
 124 half-hours in 49 episodes over the eval window (0.61% of what it scored). Worst few (`reports/episodes.csv`):
 
@@ -94,7 +96,7 @@ Same numbers in `reports/backtest_summary.csv`.
 
 Every flag carries the baseline it was compared to and, when it's at least 5% away, the same half-hour last week. `reports/eval_anomalies.csv` has all 124 rows.
 
-## What was tricky
+## Things I had to figure out
 
 - The BMRS endpoint I first copied (`/demand/total/actual`) now 301s to `/demand/actual/total`, and curl doesn't follow redirects by default. The new one also caps `from`–`to` at 7 inclusive days, which is why ingest walks weeks.
 - Missing data here isn't random. Long holes, and inside the holes a handful of low readings that look like only part of the meters reported. If they're left in, they dominate the anomaly list (a -80% "drop") and the model looks broken. Hence the 13 GW floor plus the 10-sigma glitch rule.
@@ -102,7 +104,7 @@ Every flag carries the baseline it was compared to and, when it's at least 5% aw
 - Year-over-year drift: demand is not stationary. The pooled seasonal curve alone flagged all of summer 2026; the trailing 14-day level fixed it without looking ahead (today excluded from the median).
 - There are no labels. I can't compute precision or recall on real events. The backtest is about behaviour - where and how often each rule fires - plus a manual look at the top episodes.
 
-## What's next
+## Things I might try next
 
 - Weather-adjusted baseline (temperature, wind) - a cold snap is half the story behind a winter spike, and right now the model doesn't know it.
 - A small labelled list of known events (industrial shutdowns, DSR trials) to turn the backtest into recall.
