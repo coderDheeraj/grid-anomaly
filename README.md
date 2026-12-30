@@ -27,7 +27,7 @@ python -m venv .venv
 
 `pipeline.run` also takes a single step (`ingest`, `transform`, `score`, `evaluate`, `checks`). The first ingest makes 165 requests and takes a couple of minutes; after that it's local. Raw downloads are gitignored; `reports/` is not - the CSVs in there are from the last run.
 
-For Streamlit Community Cloud, deploy `dashboard/app.py` from `main`. The app needs `data/demand.duckdb`, so that snapshot is checked in; the raw JSON downloads stay out of Git. If you rerun the pipeline and want the hosted app to show the new data, push the refreshed database too.
+To deploy or manage the app, go to [Streamlit Community Cloud](https://share.streamlit.io/) and deploy `dashboard/app.py` from `main`. The app needs `data/demand.duckdb`, so that snapshot is checked in; the raw JSON downloads stay out of Git. If you rerun the pipeline and want the hosted app to show the new data, push the refreshed database too.
 
 ## What's in the data
 
