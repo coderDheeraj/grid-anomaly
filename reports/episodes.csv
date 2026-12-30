@@ -1,0 +1,50 @@
+episode_id,start,end,half_hours,peak_z,peak_pct,reason
+129,2026-06-25 29,2026-06-25 30,2,5.9,0.425,Spike +43% vs Thu baseline at Thu 14:00
+111,2026-04-12 15,2026-04-12 24,10,-5.79,-0.244,Drop -24% vs Sun baseline at Sun 09:00; -22% vs same slot last week
+123,2026-05-24 19,2026-05-24 23,5,-5.47,-0.232,Drop -23% vs Sun baseline at Sun 09:00; -27% vs same slot last week
+130,2026-06-25 32,2026-06-25 34,3,5.35,0.387,Spike +39% vs Thu baseline at Thu 16:30; +41% vs same slot last week
+131,2026-06-25 36,2026-06-25 40,5,5.27,0.456,Spike +46% vs Thu baseline at Thu 18:30; +42% vs same slot last week
+138,2026-12-25 19,2026-12-25 20,2,-5.15,-0.261,Drop -26% vs holiday baseline (Christmas Day) at Fri 09:00; -31% vs same slot last week
+127,2026-05-25 18,2026-05-25 19,2,-4.95,-0.213,Drop -21% vs holiday baseline (Spring Bank Holiday) at Mon 09:00; -31% vs same slot last week
+113,2026-04-30 23,2026-04-30 34,12,-4.89,-0.227,Drop -23% vs Thu baseline at Thu 13:30; -21% vs same slot last week
+139,2026-12-26 18,2026-12-26 20,3,-4.83,-0.247,Drop -25% vs holiday baseline (Boxing Day) at Sat 09:00; -24% vs same slot last week
+105,2026-04-07 29,2026-04-07 34,6,-4.83,-0.276,Drop -28% vs Tue baseline at Tue 15:30; -27% vs same slot last week
+101,2026-03-28 19,2026-03-28 26,8,-4.8,-0.245,Drop -25% vs Sat baseline at Sat 09:00; -23% vs same slot last week
+120,2026-05-23 22,2026-05-23 23,2,-4.64,-0.198,Drop -20% vs Sat baseline at Sat 10:30; -24% vs same slot last week
+119,2026-05-23 18,2026-05-23 18,1,-4.61,-0.214,Drop -21% vs Sat baseline at Sat 08:30; -27% vs same slot last week
+92,2025-11-01 23,2025-11-01 26,4,-4.57,-0.228,Drop -23% vs Sat baseline at Sat 11:30; -15% vs same slot last week
+94,2026-01-01 17,2026-01-01 20,4,-4.54,-0.233,Drop -23% vs holiday baseline (New Year's Day) at Thu 09:00; -14% vs same slot last week
+126,2026-05-24 35,2026-05-24 36,2,-4.51,-0.251,Drop -25% vs Sun baseline at Sun 17:00; -12% vs same slot last week
+128,2026-05-25 21,2026-05-25 21,1,-4.43,-0.194,Drop -19% vs holiday baseline (Spring Bank Holiday) at Mon 10:00; -28% vs same slot last week
+116,2026-05-17 20,2026-05-17 22,3,-4.28,-0.179,Drop -18% vs Sun baseline at Sun 09:30; -17% vs same slot last week
+137,2026-12-25 17,2026-12-25 17,1,-4.25,-0.279,Drop -28% vs holiday baseline (Christmas Day) at Fri 08:00; -32% vs same slot last week
+102,2026-04-03 12,2026-04-03 16,5,-4.22,-0.278,Drop -28% vs holiday baseline (Good Friday) at Fri 07:00; -42% vs same slot last week
+124,2026-05-24 25,2026-05-24 26,2,-4.12,-0.187,Drop -19% vs Sun baseline at Sun 12:00; -26% vs same slot last week
+125,2026-05-24 33,2026-05-24 33,1,-4.09,-0.23,Drop -23% vs Sun baseline at Sun 16:00; -28% vs same slot last week
+98,2026-02-09 23,2026-02-09 26,4,-4.01,-0.203,Drop -20% vs Mon baseline at Mon 11:30; -23% vs same slot last week
+132,2026-07-12 20,2026-07-12 20,1,-3.91,-0.164,Drop -16% vs Sun baseline at Sun 09:30
+134,2026-12-05 19,2026-12-05 19,1,-3.89,-0.204,Drop -20% vs Sat baseline at Sat 09:00; -10% vs same slot last week
+95,2026-01-13 19,2026-01-13 20,2,-3.84,-0.201,Drop -20% vs Tue baseline at Tue 09:00; -17% vs same slot last week
+110,2026-04-12 11,2026-04-12 12,2,-3.84,-0.275,Drop -28% vs Sun baseline at Sun 05:30; -25% vs same slot last week
+104,2026-04-05 33,2026-04-05 34,2,-3.79,-0.215,Drop -22% vs Sun baseline at Sun 16:00; -26% vs same slot last week
+103,2026-04-03 18,2026-04-03 18,1,-3.78,-0.179,Drop -18% vs holiday baseline (Good Friday) at Fri 08:30; -34% vs same slot last week
+93,2025-12-03 24,2025-12-03 24,1,-3.73,-0.19,Drop -19% vs Wed baseline at Wed 11:30; -12% vs same slot last week
+108,2026-04-12 02,2026-04-12 02,1,-3.72,-0.239,Drop -24% vs Sun baseline at Sun 00:30; -15% vs same slot last week
+107,2026-04-11 31,2026-04-11 32,2,-3.71,-0.222,Drop -22% vs Sat baseline at Sat 15:00; -22% vs same slot last week
+99,2026-02-24 19,2026-02-24 20,2,-3.7,-0.195,Drop -19% vs Tue baseline at Tue 09:00; -18% vs same slot last week
+140,2026-12-28 19,2026-12-28 19,1,-3.68,-0.194,Drop -19% vs holiday baseline (Boxing Day (observed)) at Mon 09:00; -24% vs same slot last week
+122,2026-05-23 34,2026-05-23 36,3,-3.68,-0.201,Drop -20% vs Sat baseline at Sat 16:30; -30% vs same slot last week
+106,2026-04-11 02,2026-04-11 02,1,-3.68,-0.237,Drop -24% vs Sat baseline at Sat 00:30; -28% vs same slot last week
+97,2026-01-29 23,2026-01-29 24,2,-3.66,-0.187,Drop -19% vs Thu baseline at Thu 11:30; -22% vs same slot last week
+117,2026-05-21 19,2026-05-21 19,1,-3.64,-0.161,Drop -16% vs Thu baseline at Thu 09:00; -21% vs same slot last week
+135,2026-12-06 19,2026-12-06 19,1,-3.64,-0.192,Drop -19% vs Sun baseline at Sun 09:00
+96,2026-01-20 19,2026-01-20 20,2,-3.62,-0.191,Drop -19% vs Tue baseline at Tue 09:00
+100,2026-02-24 23,2026-02-24 24,2,-3.62,-0.185,Drop -19% vs Tue baseline at Tue 11:30; -15% vs same slot last week
+121,2026-05-23 26,2026-05-23 26,1,-3.61,-0.157,Drop -16% vs Sat baseline at Sat 12:30; -22% vs same slot last week
+118,2026-05-22 20,2026-05-22 20,1,-3.61,-0.153,Drop -15% vs Fri baseline at Fri 09:30; -16% vs same slot last week
+115,2026-05-16 21,2026-05-16 21,1,-3.6,-0.16,Drop -16% vs Sat baseline at Sat 10:00; -19% vs same slot last week
+114,2026-04-30 36,2026-04-30 36,1,-3.59,-0.194,Drop -19% vs Thu baseline at Thu 17:30; -18% vs same slot last week
+136,2026-12-24 19,2026-12-24 19,1,-3.59,-0.189,Drop -19% vs Thu baseline at Thu 09:00
+112,2026-04-12 26,2026-04-12 26,1,-3.53,-0.154,Drop -15% vs Sun baseline at Sun 12:30; -15% vs same slot last week
+133,2026-07-18 19,2026-07-18 19,1,-3.53,-0.157,Drop -16% vs Sat baseline at Sat 09:00
+109,2026-04-12 06,2026-04-12 06,1,-3.51,-0.25,Drop -25% vs Sun baseline at Sun 02:30; -21% vs same slot last week

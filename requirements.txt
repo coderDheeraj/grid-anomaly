@@ -1,0 +1,8 @@
+duckdb>=1.0
+pandas>=2.2
+numpy>=1.26
+requests>=2.31
+holidays>=0.50
+streamlit>=1.40
+altair>=5
+pytest>=8
