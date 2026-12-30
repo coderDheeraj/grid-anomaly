@@ -4,6 +4,8 @@ I built this to see if a simple model could spot odd changes in GB electricity d
 
 The data comes from Elexon's public BMRS endpoint (dataset ATL). The pipeline saves it locally in DuckDB, then a small Streamlit page shows the results. Nothing here confirms that an event happened on the grid; it's just a way to find readings worth looking at.
 
+[Open the live dashboard](https://grid-anomaly-hnt3ukyzd6vnbu4m7pen6k.streamlit.app/)
+
 It's the third repo next to `github-pulse` and `forecast-revisions`. Those two are about event feeds and forecast versions; this one is about the modelling question: what does "normal" mean, and how do you stop the detector from crying wolf every weekend.
 
 ## What it does
